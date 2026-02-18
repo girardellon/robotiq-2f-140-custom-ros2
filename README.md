@@ -7,10 +7,10 @@ The model is intended for visualization, kinematic integration, and motion plann
 
 The package includes:
 
-- A fully parametric xacro-based URDF model
-- Custom STL meshes for base and fingers
-- A standalone RViz visualization launch file
-- A preconfigured RViz environment
+- A fully parametric xacro-based URDF model  
+- Custom STL meshes for base and fingers  
+- A standalone RViz visualization launch file  
+- A preconfigured RViz environment  
 
 The description is suitable for integration with industrial manipulators (e.g., UR-series robots) and for use in MoveIt-based motion planning pipelines.
 
@@ -18,6 +18,7 @@ The description is suitable for integration with industrial manipulators (e.g., 
 
 ## Package Structure
 
+```text
 robotiq_2f_140_custom_description/
 ├── CMakeLists.txt
 ├── package.xml
@@ -31,16 +32,17 @@ robotiq_2f_140_custom_description/
 │   └── default.rviz
 └── urdf/
     └── robotiq_2f_140_custom.urdf.xacro
+```
 
 ---
 
 ## System Requirements
 
-- ROS 2 Humble
-- xacro
-- robot_state_publisher
-- joint_state_publisher_gui
-- rviz2
+- ROS 2 Humble  
+- xacro  
+- robot_state_publisher  
+- joint_state_publisher_gui  
+- rviz2  
 
 The package uses `ament_cmake` as build system.
 
@@ -50,14 +52,18 @@ The package uses `ament_cmake` as build system.
 
 Clone or place the repository inside a ROS 2 workspace:
 
+```bash
 cd ~/ros2_ws/src
 git clone <repository_url>
+```
 
 Build the package:
 
+```bash
 cd ~/ros2_ws
 colcon build --packages-select robotiq_2f_140_custom_description
 source install/setup.bash
+```
 
 ---
 
@@ -65,14 +71,16 @@ source install/setup.bash
 
 The gripper can be visualized independently in RViz using:
 
+```bash
 ros2 launch robotiq_2f_140_custom_description view_robotiq_2f_140_custom.launch.py
+```
 
 This launch file:
 
-- Processes the xacro description
-- Publishes the robot model through robot_state_publisher
-- Starts joint_state_publisher_gui
-- Opens RViz with a predefined configuration
+- Processes the xacro description  
+- Publishes the robot model through `robot_state_publisher`  
+- Starts `joint_state_publisher_gui`  
+- Opens RViz with a predefined configuration  
 
 The finger displacement can be interactively controlled through the GUI slider.
 
@@ -82,21 +90,21 @@ The finger displacement can be interactively controlled through the GUI slider.
 
 ### Links
 
-- robotiq_2f_140_base_link
-- robotiq_2f_140_left_finger_link
-- robotiq_2f_140_right_finger_link
+- `robotiq_2f_140_base_link`
+- `robotiq_2f_140_left_finger_link`
+- `robotiq_2f_140_right_finger_link`
 
 ### Joints
 
-- robotiq_2f_140_left_finger_joint (prismatic, active)
-- robotiq_2f_140_right_finger_joint (prismatic, mimic)
+- `robotiq_2f_140_left_finger_joint` (prismatic, active)  
+- `robotiq_2f_140_right_finger_joint` (prismatic, mimic)  
 
 The right finger joint mirrors the motion of the left finger joint via a mimic relationship, ensuring symmetric closure.
 
 Joint limits are defined as:
 
-- Lower bound: 0.0 m (fully open)
-- Upper bound: configurable stroke (default: 0.07 m)
+- Lower bound: 0.0 m (fully open)  
+- Upper bound: configurable stroke (default: 0.07 m)  
 
 ---
 
@@ -104,18 +112,20 @@ Joint limits are defined as:
 
 The model exposes the following parameters:
 
-- stroke (default: 0.07)  
+- `stroke` (default: 0.07)  
   Maximum finger travel in meters.
 
-- mesh_scale (default: 0.001)  
+- `mesh_scale` (default: 0.001)  
   Scaling factor applied to STL meshes (e.g., conversion from millimeters to meters).
 
-- use_collision (default: true)  
+- `use_collision` (default: true)  
   Enables or disables collision geometry.
 
 Example usage:
 
+```bash
 xacro robotiq_2f_140_custom.urdf.xacro stroke:=0.05
+```
 
 ---
 
@@ -123,9 +133,9 @@ xacro robotiq_2f_140_custom.urdf.xacro stroke:=0.05
 
 This package is designed to be:
 
-- Embedded within larger robot descriptions (e.g., UR5e + gripper assemblies)
-- Integrated into MoveIt 2 configurations
-- Extended with transmissions and controllers for simulation or hardware interfaces
+- Embedded within larger robot descriptions (e.g., UR5e + gripper assemblies)  
+- Integrated into MoveIt 2 configurations  
+- Extended with transmissions and controllers for simulation or hardware interfaces  
 
 The parametric structure facilitates reuse in modular robotic architectures.
 
@@ -134,3 +144,4 @@ The parametric structure facilitates reuse in modular robotic architectures.
 ## License
 
 This project is released under the Apache License 2.0.
+
